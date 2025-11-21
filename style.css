@@ -1,0 +1,383 @@
+/**
+ * ============================================
+ * ESTILOS DEL FORMULARIO INTELIGENTE
+ * ============================================
+ * 
+ * Este archivo CSS define todos los estilos visuales del formulario,
+ * incluyendo diseño responsive, animaciones y estados de validación.
+ */
+
+/* Reset CSS: Elimina márgenes y padding por defecto de todos los elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Incluye padding y border en el ancho total del elemento */
+}
+
+/**
+ * Variables CSS (Custom Properties)
+ * Permiten reutilizar valores de colores, sombras, etc. en todo el documento
+ * Facilita el mantenimiento y permite cambiar el tema fácilmente
+ */
+:root {
+    --primary-color: #2563eb;        /* Color principal (azul) */
+    --primary-hover: #1d4ed8;        /* Color del botón al pasar el mouse */
+    --success-color: #10b981;       /* Color verde para campos válidos */
+    --error-color: #ef4444;          /* Color rojo para errores */
+    --text-color: #1f2937;           /* Color del texto principal (gris oscuro) */
+    --text-secondary: #6b7280;       /* Color del texto secundario (gris medio) */
+    --border-color: #e5e7eb;         /* Color del borde por defecto (gris claro) */
+    --border-focus: #2563eb;         /* Color del borde cuando el campo tiene foco */
+    --bg-color: #f9fafb;             /* Color de fondo (gris muy claro) */
+    --white: #ffffff;                /* Color blanco */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Sombra pequeña */
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Sombra grande */
+}
+
+/**
+ * Estilos del cuerpo de la página
+ * - Fondo con gradiente púrpura/azul
+ * - Centrado vertical y horizontal del contenido
+ * - Fuente del sistema para mejor rendimiento
+ */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8 0%, #e8f0f7 50%, #f5f7fa 100%); /* Fondo suave con gradiente suave */
+    min-height: 100vh; /* Altura mínima de toda la ventana */
+    display: flex; /* Flexbox para centrar contenido */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+    padding: 20px; /* Espaciado en dispositivos pequeños */
+    color: var(--text-color);
+    line-height: 1.6; /* Espaciado entre líneas para mejor legibilidad */
+}
+
+/**
+ * Contenedor principal
+ * Limita el ancho máximo del formulario para mejor legibilidad
+ */
+.container {
+    width: 100%;
+    max-width: 600px; /* Ancho máximo en pantallas grandes */
+    margin: 0 auto; /* Centrado horizontal */
+}
+
+/**
+ * Contenedor del formulario
+ * Tarjeta blanca con sombra y bordes redondeados
+ * Animación de entrada suave
+ */
+.form-wrapper {
+    background: var(--white);
+    border-radius: 16px; /* Bordes redondeados modernos */
+    padding: 40px;
+    box-shadow: var(--shadow-lg); /* Sombra para efecto de elevación */
+    animation: fadeIn 0.5s ease-in; /* Animación al cargar la página */
+}
+
+/**
+ * Animación de entrada del formulario
+ * Hace que el formulario aparezca suavemente desde arriba
+ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px); /* Empieza 20px más arriba */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Termina en su posición normal */
+    }
+}
+
+.form-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    text-align: center;
+    display: flex; /* Flexbox para alinear icono y texto */
+    align-items: center; /* Alineación vertical del icono y texto */
+    justify-content: center; /* Centrado horizontal */
+    gap: 12px; /* Espacio entre el icono y el texto */
+    flex-wrap: wrap; /* Permite que el texto se ajuste en móviles */
+}
+
+/**
+ * Icono del título
+ * Icono de sobre/correo que representa el formulario de contacto
+ */
+.title-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--primary-color); /* Color azul que coincide con el tema */
+    flex-shrink: 0; /* Evita que el icono se encoja */
+    animation: iconFloat 3s ease-in-out infinite; /* Animación suave del icono */
+}
+
+/**
+ * Animación suave para el icono (flotación sutil)
+ */
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.form-subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.contact-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    background-color: var(--white);
+    color: var(--text-color);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/**
+ * Estado de error del campo
+ * Cuando un campo tiene la clase 'error', muestra borde rojo y animación de sacudida
+ */
+.form-input.error {
+    border-color: var(--error-color);
+    animation: shake 0.3s ease; /* Animación que "sacude" el campo para llamar la atención */
+}
+
+/**
+ * Estado de éxito del campo
+ * Cuando un campo tiene la clase 'success', muestra borde verde
+ */
+.form-input.success {
+    border-color: var(--success-color);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+}
+
+.error-message {
+    display: block;
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 6px;
+    min-height: 20px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.error-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/**
+ * Animación de sacudida para campos con error
+ * Mueve el campo ligeramente a izquierda y derecha para indicar error
+ */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0); /* Posición normal */
+    }
+    25% {
+        transform: translateX(-5px); /* Mueve 5px a la izquierda */
+    }
+    75% {
+        transform: translateX(5px); /* Mueve 5px a la derecha */
+    }
+}
+
+.submit-button {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    margin-top: 8px;
+    font-family: inherit;
+}
+
+.submit-button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.submit-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submit-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.button-loader {
+    display: none;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.submit-button.loading .button-text {
+    opacity: 0;
+}
+
+/**
+ * Muestra el spinner de carga cuando el botón tiene la clase 'loading'
+ */
+.submit-button.loading .button-loader {
+    display: block;
+}
+
+/**
+ * Animación de rotación para el spinner de carga
+ * Rota 360 grados continuamente
+ */
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg); /* Mantiene centrado y rota */
+    }
+}
+
+.success-message {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    margin-top: 20px;
+    background-color: #d1fae5;
+    color: #065f46;
+    border-radius: 8px;
+    font-weight: 600;
+    animation: slideDown 0.4s ease;
+}
+
+.success-message.show {
+    display: flex;
+}
+
+.success-icon {
+    width: 24px;
+    height: 24px;
+    stroke: #10b981;
+}
+
+/**
+ * Animación del mensaje de éxito
+ * Aparece deslizándose desde arriba con efecto de fade-in
+ */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px); /* Empieza 20px más arriba e invisible */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Termina en su posición normal y visible */
+    }
+}
+
+/* ============================================
+   DISEÑO RESPONSIVE (Adaptable a móviles)
+   ============================================ */
+@media (max-width: 768px) {
+    .form-wrapper {
+        padding: 30px 24px;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+        gap: 10px; /* Espacio reducido entre icono y texto en tablets */
+    }
+
+    .title-icon {
+        width: 32px;
+        height: 32px; /* Icono ligeramente más pequeño en tablets */
+    }
+
+    .form-subtitle {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    .form-wrapper {
+        padding: 24px 20px;
+        border-radius: 12px;
+    }
+
+    .form-title {
+        font-size: 1.375rem;
+        gap: 8px; /* Espacio reducido entre icono y texto en móviles */
+    }
+
+    .title-icon {
+        width: 28px;
+        height: 28px; /* Icono más pequeño en móviles para mejor proporción */
+    }
+
+    .form-input {
+        padding: 10px 14px;
+        font-size: 0.9375rem;
+    }
+
+    .submit-button {
+        padding: 12px 20px;
+    }
+}
+
